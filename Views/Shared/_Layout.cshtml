@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+    <script src="~/Scripts/modernizr-2.8.3.js"></script>
+</head>
+
+<body>
+
+    <div class="navbar navbar-inverse navbar-fixed-top">
+
+        <div class="container">
+
+            <div class="navbar-header">
+
+                <button type="button"
+                        class="navbar-toggle"
+                        data-toggle="collapse"
+                        data-target=".navbar-collapse">
+
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+
+                </button>
+
+                @Html.ActionLink(
+                    "Application name",
+                    "Index",
+                    "Home",
+                    new { area = "" },
+                    new { @class = "navbar-brand" }
+                )
+
+            </div>
+
+
+            <div class="navbar-collapse collapse">
+
+                <ul class="nav navbar-nav">
+
+                    <li>
+                        <a href="#"
+                           onclick="showPartial('primary'); return false;">
+                            Primary
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="showPartial('secondary'); return false;">
+                            Secondary
+                        </a>
+                    </li>
+
+                    @*<li>
+                        <a href="#"
+                           onclick="showPartial('tertiary'); return false;">
+                            Tertiary
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                           onclick="showPartial('required'); return false;">
+                            Required
+                        </a>
+                    </li>*@
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="container body-content">
+
+        @RenderBody()
+
+        <hr />
+
+        <footer>
+            <p>
+                &copy; @DateTime.Now.Year - My ASP.NET Application
+            </p>
+        </footer>
+
+    </div>
+
+
+    <!-- jQuery -->
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+
+
+    <!-- Partial View Show/Hide -->
+    <script>
+
+        function showPartial(name) {
+
+            // Sabhi partial views hide
+            $(".partial").hide();
+
+            // Selected partial view show
+            $("#" + name).show();
+        }
+
+    </script>
+
+</body>
+</html>

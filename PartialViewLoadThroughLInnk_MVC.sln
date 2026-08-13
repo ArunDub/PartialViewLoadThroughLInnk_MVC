@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36631.11
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PartialViewLoadThroughLInnk_MVC", "PartialViewLoadThroughLInnk_MVC.csproj", "{A158C37D-0FE4-4414-AB7D-4F371A608A44}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A158C37D-0FE4-4414-AB7D-4F371A608A44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A158C37D-0FE4-4414-AB7D-4F371A608A44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A158C37D-0FE4-4414-AB7D-4F371A608A44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A158C37D-0FE4-4414-AB7D-4F371A608A44}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {254306E6-1329-4E0A-AA3C-862A69E096A5}
+	EndGlobalSection
+EndGlobal
