@@ -1,4 +1,20 @@
 ﻿@model PartialViewLoadThroughLInnk_MVC.Models.SecondaryModel
-@Html.TextBoxFor(x => x.Name)
+<div class="form-group">
 
-@Html.TextBoxFor(x => x.Description)
+    @Html.Label("Secondary.Name", "Secondary Name")
+
+    @Html.TextBox("Secondary.Name", Model.Name, new { @class = "form-control" })
+
+    @Html.ValidationMessage("Secondary.Name", "", new { @class = "text-danger" })
+</div>
+
+
+<div class="form-group">
+
+    @Html.Label("Secondary.Description", "Secondary Description")
+
+    @Html.TextBox("Secondary.Description", Model.Description, new { @class = "form-control" })
+
+    @Html.ValidationMessage("Secondary.Description", "", new { @class = "text-danger" })
+</div>
+

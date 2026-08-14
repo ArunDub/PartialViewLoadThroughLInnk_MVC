@@ -1,5 +1,15 @@
 ﻿@model PartialViewLoadThroughLInnk_MVC.Models.PrimaryModel
 
-@Html.TextBoxFor(x => x.Name)
-@Html.TextBoxFor(x => x.Length)
-@Html.TextBoxFor(x => x.Width)
+<div class="form-group">
+
+    @Html.Label("Primary.Name", "Primary Name")
+
+    @Html.TextBox(
+        "Primary.Name",
+        Model.Name,
+        new { @class = "form-control" }
+    )
+
+    @Html.ValidationMessage("Primary.Name", "", new { @class = "text-danger" })
+
+</div>
