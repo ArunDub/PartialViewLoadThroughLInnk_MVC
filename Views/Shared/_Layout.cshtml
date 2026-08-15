@@ -8,7 +8,9 @@
 
     <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
-
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
     <script src="~/Scripts/modernizr-2.8.3.js"></script>
 </head>
 
@@ -60,20 +62,6 @@
                         </a>
                     </li>
 
-                    @*<li>
-                        <a href="#"
-                           onclick="showPartial('tertiary'); return false;">
-                            Tertiary
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#"
-                           onclick="showPartial('required'); return false;">
-                            Required
-                        </a>
-                    </li>*@
-
                 </ul>
 
             </div>
@@ -96,26 +84,26 @@
         </footer>
 
     </div>
+    
 
-
-    <!-- jQuery -->
-    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
-
-    <!-- Bootstrap -->
-    <script src="~/Scripts/bootstrap.min.js"></script>
-
-
-
-    <!-- Partial View Show/Hide -->
     <script>
 
         function showPartial(name) {
 
-            // Sabhi partial views hide
-            $(".partial").hide();
+            // Sabhi partial hide
+            var partials = document.querySelectorAll(".partial");
 
-            // Selected partial view show
-            $("#" + name).show();
+            partials.forEach(function (item) {
+                item.style.display = "none";
+            });
+
+
+            // Selected partial show
+            var selected = document.getElementById(name);
+
+            if (selected) {
+                selected.style.display = "block";
+            }
         }
 
     </script>

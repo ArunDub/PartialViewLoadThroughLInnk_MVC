@@ -1,80 +1,468 @@
 ﻿@model PartialViewLoadThroughLInnk_MVC.Models.StudentViewModel
 
 @{
-    ViewBag.Title = "Index";  
+    ViewBag.Title = "Index";
 }
 
 <h2>Index</h2>
 
-@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+@using (Html.BeginForm("Index", "Home", FormMethod.Post, new { id = "mainForm" }))
 {
     @Html.AntiForgeryToken()
 
-<div class="form-horizontal">
+    @Html.HiddenFor(x => x.SelectedOption)
 
-    <h4>StudentViewModel</h4>
-    <hr />
+    <div class="form-horizontal">
 
-    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <h4>StudentViewModel</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
 
-    <!-- MAIN VIEW -->
-    <div id="mainView">
+        <!-- ================================================= -->
+        <!-- MAIN -->
+        <!-- ================================================= -->
 
-        <div class="form-group">
-            @Html.LabelFor(x => x.Name,
-                new { @class = "control-label col-md-2" })
+        <div id="mainView">
 
-            <div class="col-md-10">
-                @Html.TextBoxFor(x => x.Name,
-                    new { @class = "form-control" })
+            <div class="form-group">
 
-                @Html.ValidationMessageFor(x => x.Name,
-                    "", new { @class = "text-danger" })
+                @Html.LabelFor(
+                    x => x.Name,
+                    new { @class = "control-label col-md-2" }
+                )
+
+                <div class="col-md-10">
+
+                    @Html.TextBoxFor(
+                        x => x.Name,
+                        new { @class = "form-control" }
+                    )
+
+                    @Html.ValidationMessageFor(
+                        x => x.Name,
+                        "",
+                        new { @class = "text-danger" }
+                    )
+
+                </div>
+
             </div>
+
+
+            <div class="form-group">
+
+                @Html.LabelFor(
+                    x => x.Address,
+                    new { @class = "control-label col-md-2" }
+                )
+
+                <div class="col-md-10">
+
+                    @Html.TextBoxFor(
+                        x => x.Address,
+                        new { @class = "form-control" }
+                    )
+
+                    @Html.ValidationMessageFor(
+                        x => x.Address,
+                        "",
+                        new { @class = "text-danger" }
+                    )
+
+                </div>
+
+            </div>
+
         </div>
 
 
-        <div class="form-group">
-            @Html.LabelFor(x => x.Address,
-                new { @class = "control-label col-md-2" })
+        <!-- ================================================= -->
+        <!-- PRIMARY - MANDATORY -->
+        <!-- ================================================= -->
 
-            <div class="col-md-10">
-                @Html.TextBoxFor(x => x.Address,
-                    new { @class = "form-control" })
+        <div id="primary" class="partial">
 
-                @Html.ValidationMessageFor(x => x.Address,
-                    "", new { @class = "text-danger" })
-            </div>
+            @Html.Partial(
+                "_Primary",
+                Model.Primary
+            )
+
         </div>
 
-    </div>
+
+        <!-- ================================================= -->
+        <!-- SECONDARY - MANDATORY -->
+        <!-- ================================================= -->
+
+        <div id="secondary" class="partial">
+
+            @Html.Partial(
+                "_Secondary",
+                Model.Secondary
+            )
+
+        </div>
 
 
-    <!-- PRIMARY -->
-    <div id="primary" class="partial">
-        @Html.Partial("_Primary", Model.Primary)
-    </div>
+        <!-- ================================================= -->
+        <!-- MODEL ONE - CONDITIONAL -->
+        <!-- Initially hidden -->
+        <!-- ================================================= -->
 
-    <div id="secondary" class="partial">
-        @Html.Partial("_Secondary", Model.Secondary)
-    </div>
+        <div id="modelOne" class="partial" style="display:none;">
+
+            @Html.Partial(
+                "_Model1",
+                Model.ModelOne
+            )
+
+        </div>
 
 
-    <!-- SAVE -->
-    <div class="form-group">
-        <div class="col-md-offset-2 col-md-10">
+        <!-- ================================================= -->
+        <!-- MODEL TWO - CONDITIONAL -->
+        <!-- Initially hidden -->
+        <!-- ================================================= -->
 
-            <input type="submit"
+        <div id="modelTwo" class="partial" style="display:none;">
+
+            @Html.Partial(
+                "_Model2",
+                Model.ModelTwo
+            )
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- SAVE BUTTON -->
+        <!-- ================================================= -->
+
+        <div class="form-group">
+
+            <input type="button"
+                   id="saveButton"
                    value="Save"
                    class="btn btn-primary" />
 
         </div>
-    </div>
 
-</div>
+
+        <!-- ================================================= -->
+        <!-- FIRST POPUP -->
+        <!-- ================================================= -->
+
+        <div id="firstPopup"
+             style="display:none;
+                    position:fixed;
+                    top:30%;
+                    left:40%;
+                    background:white;
+                    padding:30px;
+                    border:1px solid #ccc;
+                    box-shadow:0 0 10px #888;
+                    z-index:9999;">
+
+            <h4>Do you want to add another model?</h4>
+
+            <br />
+
+            <button type="button"
+                    id="firstNoButton"
+                    class="btn btn-danger">
+
+                No
+
+            </button>
+
+            <button type="button"
+                    id="firstYesButton"
+                    class="btn btn-success">
+
+                Yes
+
+            </button>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- SECOND POPUP -->
+        <!-- ================================================= -->
+
+        <div id="secondPopup"
+             style="display:none;
+                    position:fixed;
+                    top:30%;
+                    left:40%;
+                    background:white;
+                    padding:30px;
+                    border:1px solid #ccc;
+                    box-shadow:0 0 10px #888;
+                    z-index:9999;">
+
+            <h4>Select Model</h4>
+
+            <br />
+
+            <button type="button"
+                    id="secondNoButton"
+                    class="btn btn-danger">
+
+                No - Model One
+
+            </button>
+
+            <button type="button"
+                    id="secondYesButton"
+                    class="btn btn-success">
+
+                Yes - Model Two
+
+            </button>
+
+        </div>
+
+    </div>
 }
 
-<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
 <script src="~/Scripts/jquery.validate.min.js"></script>
+
 <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        // =====================================================
+        // INITIAL STATE
+        // =====================================================
+
+        // Model One initially disabled
+        $("#modelOne :input").prop("disabled", true);
+
+        // Model Two initially disabled
+        $("#modelTwo :input").prop("disabled", true);
+
+
+        // =====================================================
+        // SAVE BUTTON
+        // =====================================================
+
+        $("#saveButton").click(function () {
+
+            var option = $("#SelectedOption").val();
+
+
+            // =================================================
+            // FIRST TIME SAVE
+            // Main + Primary + Secondary validate
+            // =================================================
+
+            if (option === "" || option === null) {
+
+                if (!$("#mainForm").valid()) {
+                    return;
+                }
+
+                // First popup open
+                $("#firstPopup").show();
+
+                return;
+            }
+
+
+            // =================================================
+            // MODEL ONE SELECTED
+            // =================================================
+
+            if (option === "MODEL1") {
+
+                // Model One enable
+                $("#modelOne :input").prop("disabled", false);
+
+                // Model Two disable
+                $("#modelTwo :input").prop("disabled", true);
+
+
+                // Complete form validation
+                if (!$("#mainForm").valid()) {
+                    return;
+                }
+
+
+                // Controller POST
+                document.getElementById("mainForm").submit();
+
+                return;
+            }
+
+
+            // =================================================
+            // MODEL TWO SELECTED
+            // =================================================
+
+            if (option === "MODEL2") {
+
+                // Model One disable
+                $("#modelOne :input").prop("disabled", true);
+
+                // Model Two enable
+                $("#modelTwo :input").prop("disabled", false);
+
+
+                // Complete form validation
+                if (!$("#mainForm").valid()) {
+                    return;
+                }
+
+
+                // Controller POST
+                document.getElementById("mainForm").submit();
+
+                return;
+            }
+
+        });
+
+
+        // =====================================================
+        // FIRST POPUP -> NO
+        // Only Main + Primary + Secondary
+        // =====================================================
+
+        $("#firstNoButton").click(function () {
+
+            // Selected option
+            $("#SelectedOption").val("NO_FIRST");
+
+
+            // Model One hide
+            $("#modelOne").hide();
+
+            // Model Two hide
+            $("#modelTwo").hide();
+
+
+            // Conditional inputs disable
+            $("#modelOne :input").prop("disabled", true);
+            $("#modelTwo :input").prop("disabled", true);
+
+
+            // Popup close
+            $("#firstPopup").hide();
+
+
+            // Direct Controller POST
+            document.getElementById("mainForm").submit();
+
+        });
+
+
+        // =====================================================
+        // FIRST POPUP -> YES
+        // Open second popup
+        // =====================================================
+
+        $("#firstYesButton").click(function () {
+
+            // First popup close
+            $("#firstPopup").hide();
+
+
+            // Second popup open
+            $("#secondPopup").show();
+
+        });
+
+
+        // =====================================================
+        // SECOND POPUP -> NO
+        // MODEL ONE
+        // =====================================================
+
+        $("#secondNoButton").click(function () {
+
+            // Selected option
+            $("#SelectedOption").val("MODEL1");
+
+
+            // Model One show
+            $("#modelOne").show();
+
+
+            // Model Two hide
+            $("#modelTwo").hide();
+
+
+            // Model One enable
+            $("#modelOne :input").prop("disabled", false);
+
+
+            // Model Two disable
+            $("#modelTwo :input").prop("disabled", true);
+
+
+            // Second popup close
+            $("#secondPopup").hide();
+
+
+            // IMPORTANT:
+            // Yahan submit NAHI hoga.
+            // User Model One fill karega.
+            // Phir Save button dabayega.
+
+        });
+
+
+        // =====================================================
+        // SECOND POPUP -> YES
+        // MODEL TWO
+        // =====================================================
+
+        $("#secondYesButton").click(function () {
+
+            // Selected option
+            $("#SelectedOption").val("MODEL2");
+
+
+            // Model One hide
+            $("#modelOne").hide();
+
+
+            // Model Two show
+            $("#modelTwo").show();
+
+
+            // Model One disable
+            $("#modelOne :input").prop("disabled", true);
+
+
+            // Model Two enable
+            $("#modelTwo :input").prop("disabled", false);
+
+
+            // Second popup close
+            $("#secondPopup").hide();
+
+
+            // IMPORTANT:
+            // Yahan submit NAHI hoga.
+            // User Model Two fill karega.
+            // Phir Save button dabayega.
+
+        });
+
+    });
+
+</script>

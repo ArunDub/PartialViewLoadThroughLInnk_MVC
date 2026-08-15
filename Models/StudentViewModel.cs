@@ -19,7 +19,11 @@ namespace PartialViewLoadThroughLInnk_MVC.Models
         public PrimaryModel Primary { get; set; }
 
         public SecondaryModel Secondary { get; set; }
+        public ModelOneModel ModelOne { get; set; }
 
-       
+        public ModelTwoModel ModelTwo { get; set; }
+
+        public string SelectedOption { get; set; }
+
     }
 }
