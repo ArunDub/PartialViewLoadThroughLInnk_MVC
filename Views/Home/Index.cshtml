@@ -258,82 +258,171 @@
         // =====================================================
         // SAVE BUTTON
         // =====================================================
-
         $("#saveButton").click(function () {
+
+            // Main + Primary + Secondary validation
+            if (!$("#mainForm").valid()) {
+                return;
+            }
 
             var option = $("#SelectedOption").val();
 
 
-            // =================================================
+            // =========================================
             // FIRST TIME SAVE
-            // Main + Primary + Secondary validate
-            // =================================================
+            // =========================================
 
             if (option === "" || option === null) {
 
-                if (!$("#mainForm").valid()) {
-                    return;
-                }
-
-                // First popup open
                 $("#firstPopup").show();
 
                 return;
             }
 
 
-            // =================================================
-            // MODEL ONE SELECTED
-            // =================================================
+            // =========================================
+            // NO FIRST
+            // Main + Primary + Secondary only
+            // =========================================
 
-            if (option === "MODEL1") {
+            if (option === "NO_FIRST") {
 
-                // Model One enable
-                $("#modelOne :input").prop("disabled", false);
+                // ModelOne disabled
+                $("#modelOne :input").prop("disabled", true);
 
-                // Model Two disable
+                // ModelTwo disabled
                 $("#modelTwo :input").prop("disabled", true);
 
-
-                // Complete form validation
-                if (!$("#mainForm").valid()) {
-                    return;
-                }
-
-
-                // Controller POST
-                document.getElementById("mainForm").submit();
+                // Direct POST
+                $("#mainForm")[0].submit();
 
                 return;
             }
 
 
-            // =================================================
-            // MODEL TWO SELECTED
-            // =================================================
+            // =========================================
+            // MODEL ONE
+            // =========================================
 
-            if (option === "MODEL2") {
+            if (option === "MODEL1") {
 
-                // Model One disable
-                $("#modelOne :input").prop("disabled", true);
+                // ModelOne enable
+                $("#modelOne :input").prop("disabled", false);
 
-                // Model Two enable
-                $("#modelTwo :input").prop("disabled", false);
-
+                // ModelTwo disable
+                $("#modelTwo :input").prop("disabled", true);
 
                 // Complete form validation
                 if (!$("#mainForm").valid()) {
                     return;
                 }
 
+                // Direct POST
+                $("#mainForm")[0].submit();
 
-                // Controller POST
-                document.getElementById("mainForm").submit();
+                return;
+            }
+
+
+            // =========================================
+            // MODEL TWO
+            // =========================================
+
+            if (option === "MODEL2") {
+
+                // ModelOne disable
+                $("#modelOne :input").prop("disabled", true);
+
+                // ModelTwo enable
+                $("#modelTwo :input").prop("disabled", false);
+
+                // Complete form validation
+                if (!$("#mainForm").valid()) {
+                    return;
+                }
+
+                // Direct POST
+                $("#mainForm")[0].submit();
 
                 return;
             }
 
         });
+        //$("#saveButton").click(function () {
+
+        //    var option = $("#SelectedOption").val();
+
+
+        //    // =================================================
+        //    // FIRST TIME SAVE
+        //    // Main + Primary + Secondary validate
+        //    // =================================================
+
+        //    if (option === "" || option === null) {
+
+        //        if (!$("#mainForm").valid()) {
+        //            return;
+        //        }
+
+        //        // First popup open
+        //        $("#firstPopup").show();
+
+        //        return;
+        //    }
+
+
+        //    // =================================================
+        //    // MODEL ONE SELECTED
+        //    // =================================================
+
+        //    if (option === "MODEL1") {
+
+        //        // Model One enable
+        //        $("#modelOne :input").prop("disabled", false);
+
+        //        // Model Two disable
+        //        $("#modelTwo :input").prop("disabled", true);
+
+
+        //        // Complete form validation
+        //        if (!$("#mainForm").valid()) {
+        //            return;
+        //        }
+
+
+        //        // Controller POST
+        //        document.getElementById("mainForm").submit();
+
+        //        return;
+        //    }
+
+
+        //    // =================================================
+        //    // MODEL TWO SELECTED
+        //    // =================================================
+
+        //    if (option === "MODEL2") {
+
+        //        // Model One disable
+        //        $("#modelOne :input").prop("disabled", true);
+
+        //        // Model Two enable
+        //        $("#modelTwo :input").prop("disabled", false);
+
+
+        //        // Complete form validation
+        //        if (!$("#mainForm").valid()) {
+        //            return;
+        //        }
+
+
+        //        // Controller POST
+        //        document.getElementById("mainForm").submit();
+
+        //        return;
+        //    }
+
+        //});
 
 
         // =====================================================

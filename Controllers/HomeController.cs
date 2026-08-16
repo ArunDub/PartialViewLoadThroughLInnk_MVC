@@ -45,10 +45,10 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
 
             if (model.SelectedOption == "NO_FIRST")
             {
-                // ModelOne mandatory nahi hai
+                // ModelOne ki validation hatao
                 RemoveModelState("ModelOne");
 
-                // ModelTwo mandatory nahi hai
+                // ModelTwo ki validation hatao
                 RemoveModelState("ModelTwo");
             }
 
@@ -61,7 +61,7 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
 
             else if (model.SelectedOption == "MODEL1")
             {
-                // ModelTwo mandatory nahi hai
+                // ModelTwo ki validation hatao
                 RemoveModelState("ModelTwo");
             }
 
@@ -74,13 +74,13 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
 
             else if (model.SelectedOption == "MODEL2")
             {
-                // ModelOne mandatory nahi hai
+                // ModelOne ki validation hatao
                 RemoveModelState("ModelOne");
             }
 
 
             // =================================================
-            // Agar koi option select hi nahi hua
+            // KOI OPTION SELECT NAHI HUA
             // =================================================
 
             else
@@ -99,17 +99,26 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
             if (!ModelState.IsValid)
             {
                 // Null models se bachne ke liye
+
                 if (model.Primary == null)
+                {
                     model.Primary = new PrimaryModel();
+                }
 
                 if (model.Secondary == null)
+                {
                     model.Secondary = new SecondaryModel();
+                }
 
                 if (model.ModelOne == null)
+                {
                     model.ModelOne = new ModelOneModel();
+                }
 
                 if (model.ModelTwo == null)
+                {
                     model.ModelTwo = new ModelTwoModel();
+                }
 
                 return View("Index", model);
             }
@@ -138,75 +147,57 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
 
 
             // =================================================
-            // CONDITIONAL DATA
+            // DATABASE / REPOSITORY SAVE
             // =================================================
 
             if (model.SelectedOption == "NO_FIRST")
             {
-                // ---------------------------------------------
-                // Main + Primary + Secondary save
-                // ---------------------------------------------
+                // =============================================
+                // Main + Primary + Secondary
+                // =============================================
 
-                // Example:
-                // SaveMain(model);
-                // SavePrimary(model.Primary);
-                // SaveSecondary(model.Secondary);
+                // Yahan repository call karenge
+
+                // _repository.SaveMain(model);
+                // _repository.SavePrimary(model.Primary);
+                // _repository.SaveSecondary(model.Secondary);
             }
 
 
             else if (model.SelectedOption == "MODEL1")
             {
-                // ---------------------------------------------
+                // =============================================
                 // Main + Primary + Secondary + ModelOne
-                // ---------------------------------------------
+                // =============================================
 
                 ModelOneModel modelOne = model.ModelOne;
 
-                // Example:
-                // SaveMain(model);
-                // SavePrimary(model.Primary);
-                // SaveSecondary(model.Secondary);
-                // SaveModelOne(model.ModelOne);
+                // Yahan repository call karenge
+
+                // _repository.SaveMain(model);
+                // _repository.SavePrimary(model.Primary);
+                // _repository.SaveSecondary(model.Secondary);
+                // _repository.SaveModelOne(modelOne);
             }
 
 
             else if (model.SelectedOption == "MODEL2")
             {
-                // ---------------------------------------------
+                // =============================================
                 // Main + Primary + Secondary + ModelTwo
-                // ---------------------------------------------
+                // =============================================
 
                 ModelTwoModel modelTwo = model.ModelTwo;
 
-                // Example:
-                // SaveMain(model);
-                // SavePrimary(model.Primary);
-                // SaveSecondary(model.Secondary);
-                // SaveModelTwo(model.ModelTwo);
+                // Yahan repository call karenge
+
+                // _repository.SaveMain(model);
+                // _repository.SavePrimary(model.Primary);
+                // _repository.SaveSecondary(model.Secondary);
+                // _repository.SaveModelTwo(modelTwo);
             }
 
-
-            // =================================================
-            // DATABASE SAVE
-            // =================================================
-
-            // Yahan actual database code aayega.
-            //
-            // Example:
-            //
-            // db.Students.Add(...);
-            // db.PrimaryModels.Add(...);
-            // db.SecondaryModels.Add(...);
-            //
-            // if (model.SelectedOption == "MODEL1")
-            //     db.ModelOneModels.Add(...);
-            //
-            // if (model.SelectedOption == "MODEL2")
-            //     db.ModelTwoModels.Add(...);
-            //
-            // db.SaveChanges();
-
-
+            string ss = "Hello";
             // =================================================
             // SUCCESS
             // =================================================
@@ -230,5 +221,10 @@ namespace PartialViewLoadThroughLInnk_MVC.Controllers
                 ModelState.Remove(key);
             }
         }
+
+
+        // =====================================================
+        // REMOVE MODEL STATE
+        // =====================================================       
     }
 }

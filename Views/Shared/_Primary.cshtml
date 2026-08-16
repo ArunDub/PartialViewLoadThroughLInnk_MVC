@@ -4,12 +4,26 @@
 
     @Html.Label("Primary.Name", "Primary Name")
 
-    @Html.TextBox(
-        "Primary.Name",
-        Model.Name,
-        new { @class = "form-control" }
-    )
+    @Html.TextBox("Primary.Name", Model.Name,new { @class = "form-control" })
 
     @Html.ValidationMessage("Primary.Name", "", new { @class = "text-danger" })
+
+</div>
+<div class="form-group">
+
+    @Html.Label("Primary.Length", "Primary Length")
+
+    @Html.TextBox("Primary.Length", Model.Length, new { @class = "form-control" })
+
+    @Html.ValidationMessage("Primary.Length", "", new { @class = "text-danger" })
+
+</div>
+<div class="form-group">
+
+    @Html.Label("Primary.Width", "Primary Width")
+
+    @Html.TextBox("Primary.Width", Model.Width, new { @class = "form-control" })
+
+    @Html.ValidationMessage("Primary.Width", "", new { @class = "text-danger" })
 
 </div>
