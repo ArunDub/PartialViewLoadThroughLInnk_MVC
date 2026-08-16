@@ -1,57 +1,25 @@
 ﻿@model PartialViewLoadThroughLInnk_MVC.Models.ModelTwoModel
 
 <div class="form-group">
-
-    @Html.Label("ModelTwo.Name", "Model Two Name")
-
-    @Html.TextBox(
-        "Model2.Name",
-        Model.Name,
-        new { @class = "form-control" }
-    )
-
-    @Html.ValidationMessage(
-        "ModelTwo.Name",
-        "",
-        new { @class = "text-danger" }
-    )
-
+    @Html.Label("ModelTwo.Name", "Model Two Name", new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.TextBox("ModelTwo.Name", Model.Name, new { @class = "form-control" })
+        @Html.ValidationMessage("ModelTwo.Name", "", new { @class = "text-danger" })
+    </div>
 </div>
 
-
 <div class="form-group">
-
-    @Html.Label("ModelTwo.Description", "Model Two Description")
-
-    @Html.TextBox(
-        "ModelTwo.Description",
-        Model.Description,
-        new { @class = "form-control" }
-    )
-
-    @Html.ValidationMessage(
-        "ModelTwo.Description",
-        "",
-        new { @class = "text-danger" }
-    )
-
+    @Html.Label("ModelTwo.Description", "Model Two Description", new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.TextBox("ModelTwo.Description", Model.Description, new { @class = "form-control" })
+        @Html.ValidationMessage("ModelTwo.Description", "", new { @class = "text-danger" })
+    </div>
 </div>
 
-
 <div class="form-group">
-
-    @Html.Label("ModelTwo.Type", "Model Two Type")
-
-    @Html.TextBox(
-        "ModelTwo.Type",
-        Model.Type,
-        new { @class = "form-control" }
-    )
-
-    @Html.ValidationMessage(
-        "ModelTwo.Type",
-        "",
-        new { @class = "text-danger" }
-    )
-
+    @Html.Label("ModelTwo.Type", "Model Two Type", new { @class = "control-label col-md-2" })
+    <div class="col-md-10">
+        @Html.TextBox("ModelTwo.Type", Model.Type, new { @class = "form-control" })
+        @Html.ValidationMessage("ModelTwo.Type", "", new { @class = "text-danger" })
+    </div>
 </div>

@@ -24,6 +24,9 @@ namespace PartialViewLoadThroughLInnk_MVC.Models
         public ModelTwoModel ModelTwo { get; set; }
 
         public string SelectedOption { get; set; }
+        public string ValidationMessage { get; set; }
+
+        public string ValidationSection { get; set; }
 
     }
 }
